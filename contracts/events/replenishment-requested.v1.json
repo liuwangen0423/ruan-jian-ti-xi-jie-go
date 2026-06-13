@@ -1,0 +1,28 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "EVT-REPLENISHMENT-REQUESTED-V1",
+  "title": "Replenishment Requested Event v1",
+  "type": "object",
+  "required": ["eventId", "eventType", "version", "traceId", "source", "occurredAt", "sequence", "payload"],
+  "properties": {
+    "eventId": { "type": "string" },
+    "eventType": { "const": "events.replenishment.requested" },
+    "version": { "const": "1.0" },
+    "traceId": { "type": "string" },
+    "source": { "type": "string" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "sequence": { "type": ["integer", "null"] },
+    "payload": {
+      "type": "object",
+      "required": ["warehouseId", "deviceId", "reason", "suggestedAction"],
+      "properties": {
+        "warehouseId": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "reason": { "type": "string" },
+        "suggestedAction": { "type": "string" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

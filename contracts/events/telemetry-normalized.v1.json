@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "EVT-TELEMETRY-NORMALIZED-V1",
+  "title": "Telemetry Normalized Event v1",
+  "type": "object",
+  "required": ["eventId", "eventType", "version", "traceId", "source", "occurredAt", "sequence", "payload"],
+  "properties": {
+    "eventId": { "type": "string" },
+    "eventType": { "const": "events.telemetry.normalized" },
+    "version": { "const": "1.0" },
+    "traceId": { "type": "string" },
+    "source": { "type": "string" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "sequence": { "type": "integer", "minimum": 0 },
+    "payload": {
+      "type": "object",
+      "required": ["deviceId", "warehouseId", "temperature", "humidity", "weight", "sensedAt", "sequence"],
+      "properties": {
+        "deviceId": { "type": "string" },
+        "warehouseId": { "type": "string" },
+        "temperature": { "type": "number", "minimum": -40, "maximum": 100 },
+        "humidity": { "type": "number", "minimum": 0, "maximum": 100 },
+        "weight": { "type": "number", "minimum": 0 },
+        "sensedAt": { "type": "string", "format": "date-time" },
+        "receivedAt": { "type": "string", "format": "date-time" },
+        "sequence": { "type": "integer", "minimum": 0 }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

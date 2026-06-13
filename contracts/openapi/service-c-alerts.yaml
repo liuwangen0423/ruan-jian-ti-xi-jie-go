@@ -1,0 +1,90 @@
+openapi: 3.0.3
+info:
+  title: Alert Service API
+  version: 1.0.0
+  description: 异常告警服务，负责阈值规则、告警查询和端到端延迟度量。
+servers:
+  - url: http://localhost:8003
+paths:
+  /health:
+    get:
+      operationId: getAlertServiceHealth
+      summary: 健康检查
+      responses:
+        '200':
+          description: 服务健康状态
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /v1/alerts:
+    get:
+      operationId: listAlerts
+      summary: 查询最近告警
+      x-requirements: [QAS-005]
+      responses:
+        '200':
+          description: 告警列表
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Alert'
+  /v1/rules:
+    post:
+      operationId: updateAlertRules
+      summary: 更新告警阈值规则
+      x-requirements: [QAS-005, QAS-008]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RulePatch'
+      responses:
+        '200':
+          description: 更新后的规则
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/RuleResponse'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        service: { type: string }
+        status: { type: string }
+        mqttConnected: { type: boolean }
+        rules:
+          $ref: '#/components/schemas/RulePatch'
+        time: { type: string, format: date-time }
+    RulePatch:
+      type: object
+      properties:
+        temperatureHigh: { type: number, minimum: -40, maximum: 100 }
+        humidityHigh: { type: number, minimum: 0, maximum: 100 }
+        weightLow: { type: number, minimum: 0 }
+    RuleResponse:
+      type: object
+      properties:
+        rules:
+          $ref: '#/components/schemas/RulePatch'
+    Alert:
+      type: object
+      required: [alertId, deviceId, warehouseId, type, severity, message, latencyMs]
+      properties:
+        alertId: { type: string }
+        traceId: { type: string }
+        deviceId: { type: string }
+        warehouseId: { type: string }
+        type: { type: string, enum: [temperature_high, humidity_high, weight_low] }
+        severity: { type: string, enum: [warning, critical] }
+        message: { type: string }
+        sensedAt: { type: string, format: date-time }
+        alertedAt: { type: string, format: date-time }
+        latencyMs: { type: number }

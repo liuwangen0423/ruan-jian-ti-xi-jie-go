@@ -1,0 +1,79 @@
+name: iot-warehouse
+
+services:
+  mqtt-broker:
+    image: eclipse-mosquitto:2
+    container_name: warehouse-mqtt-broker
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./libs/mosquitto/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+
+  timescaledb:
+    image: timescale/timescaledb:latest-pg16
+    container_name: warehouse-timescaledb
+    environment:
+      POSTGRES_DB: warehouse
+      POSTGRES_USER: warehouse
+      POSTGRES_PASSWORD: warehouse
+    ports:
+      - "5432:5432"
+    volumes:
+      - ./libs/db/migrations:/docker-entrypoint-initdb.d:ro
+      - warehouse-timescale-data:/var/lib/postgresql/data
+
+  service-a:
+    build:
+      context: .
+      dockerfile: apps/service-a/Dockerfile
+    container_name: warehouse-service-a
+    environment:
+      SERVICE_NAME: service-a-device-gateway
+      MQTT_HOST: mqtt-broker
+      MQTT_PORT: 1883
+      DATABASE_URL: postgresql://warehouse:warehouse@timescaledb:5432/warehouse
+      OUTBOX_PATH: /app/runtime/service-a-outbox.jsonl
+      DEMO_DEVICE_SECRET: demo-secret
+    ports:
+      - "8001:8001"
+    volumes:
+      - service-a-runtime:/app/runtime
+    depends_on:
+      - mqtt-broker
+      - timescaledb
+
+  service-b:
+    build:
+      context: .
+      dockerfile: apps/service-b/Dockerfile
+    container_name: warehouse-service-b
+    environment:
+      SERVICE_NAME: service-b-inventory-shadow
+      MQTT_HOST: mqtt-broker
+      MQTT_PORT: 1883
+      DATABASE_URL: postgresql://warehouse:warehouse@timescaledb:5432/warehouse
+    ports:
+      - "8002:8002"
+    depends_on:
+      - mqtt-broker
+      - timescaledb
+
+  service-c:
+    build:
+      context: .
+      dockerfile: apps/service-c/Dockerfile
+    container_name: warehouse-service-c
+    environment:
+      SERVICE_NAME: service-c-alerts
+      MQTT_HOST: mqtt-broker
+      MQTT_PORT: 1883
+      DATABASE_URL: postgresql://warehouse:warehouse@timescaledb:5432/warehouse
+    ports:
+      - "8003:8003"
+    depends_on:
+      - mqtt-broker
+      - timescaledb
+
+volumes:
+  warehouse-timescale-data:
+  service-a-runtime:

@@ -1,0 +1,29 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "EVT-SHADOW-DESIRED-V1",
+  "title": "Shadow Desired Event v1",
+  "type": "object",
+  "required": ["eventId", "eventType", "version", "traceId", "source", "occurredAt", "sequence", "payload"],
+  "properties": {
+    "eventId": { "type": "string" },
+    "eventType": { "const": "events.shadow.desired" },
+    "version": { "const": "1.0" },
+    "traceId": { "type": "string" },
+    "source": { "type": "string" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "sequence": { "type": "integer" },
+    "payload": {
+      "type": "object",
+      "required": ["deviceId", "reported", "desired", "version", "updatedAt"],
+      "properties": {
+        "deviceId": { "type": "string" },
+        "reported": { "type": "object" },
+        "desired": { "type": "object" },
+        "version": { "type": "integer" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

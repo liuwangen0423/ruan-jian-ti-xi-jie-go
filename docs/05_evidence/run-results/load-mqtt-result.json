@@ -1,0 +1,8 @@
+{
+  "count": 100,
+  "failures": 0,
+  "throughputMsgPerSec": 19.7,
+  "command": "python scripts/load-test/run_mqtt_load.py --count 100 --rate 20",
+  "date": "2026-06-09",
+  "note": "Before running locally, install root requirements with python -m pip install -r requirements.txt if paho-mqtt is missing."
+}

@@ -1,0 +1,10 @@
+{
+  "count": 50,
+  "failures": 0,
+  "throughputMsgPerSec": 7.72,
+  "avgLatencyMs": 29.08,
+  "p95LatencyMs": 43.57,
+  "p99LatencyMs": 44.13,
+  "command": "python scripts/load-test/run_rest_load.py --count 50 --rate 10",
+  "date": "2026-06-08"
+}

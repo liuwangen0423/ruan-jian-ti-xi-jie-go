@@ -1,0 +1,165 @@
+openapi: 3.0.3
+info:
+  title: Device Gateway Service API
+  version: 1.0.0
+  description: 设备接入服务，负责遥测和 RFID 接入、设备签名校验、事件标准化与离线 outbox。
+servers:
+  - url: http://localhost:8001
+security:
+  - DeviceSignatureAuth: []
+paths:
+  /health:
+    get:
+      operationId: getDeviceGatewayHealth
+      summary: 健康检查
+      security: []
+      x-requirements: [QAS-003]
+      responses:
+        '200':
+          description: 服务健康状态
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /v1/telemetry:
+    post:
+      operationId: ingestTelemetry
+      summary: 接收货架传感器遥测
+      x-requirements: [QAS-001, QAS-002, QAS-003, QAS-006]
+      parameters:
+        - $ref: '#/components/parameters/XDeviceId'
+        - $ref: '#/components/parameters/XDeviceSignature'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/TelemetryIn'
+      responses:
+        '202':
+          description: 已接收，事件已发布或写入 outbox
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcceptedResponse'
+        '400':
+          description: 设备 ID 请求头与请求体不一致
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 设备签名无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: 请求体校验失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+  /v1/rfid-scans:
+    post:
+      operationId: ingestRfidScan
+      summary: 接收 RFID 入库/出库扫描
+      x-requirements: [QAS-001, QAS-006]
+      parameters:
+        - $ref: '#/components/parameters/XDeviceId'
+        - $ref: '#/components/parameters/XDeviceSignature'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RfidScanIn'
+      responses:
+        '202':
+          description: 已接收，事件已发布或写入 outbox
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AcceptedResponse'
+        '400':
+          description: 设备 ID 请求头与请求体不一致
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '401':
+          description: 设备签名无效
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+        '422':
+          description: 请求体校验失败
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+components:
+  securitySchemes:
+    DeviceSignatureAuth:
+      type: apiKey
+      in: header
+      name: X-Device-Signature
+      description: 原型用 HMAC/demo-signature 模拟设备认证，生产替换为 mTLS。
+  parameters:
+    XDeviceId:
+      name: X-Device-Id
+      in: header
+      required: true
+      schema:
+        type: string
+    XDeviceSignature:
+      name: X-Device-Signature
+      in: header
+      required: true
+      schema:
+        type: string
+  schemas:
+    HealthResponse:
+      type: object
+      required: [service, status, mqttConnected, outboxPending, time]
+      properties:
+        service: { type: string }
+        status: { type: string }
+        mqttConnected: { type: boolean }
+        outboxPending: { type: integer }
+        time: { type: string, format: date-time }
+    TelemetryIn:
+      type: object
+      required: [deviceId, warehouseId, temperature, humidity, weight, sensedAt, sequence]
+      properties:
+        deviceId: { type: string }
+        warehouseId: { type: string }
+        temperature: { type: number, minimum: -40, maximum: 100 }
+        humidity: { type: number, minimum: 0, maximum: 100 }
+        weight: { type: number, minimum: 0 }
+        sensedAt: { type: string, format: date-time }
+        sequence: { type: integer, minimum: 0 }
+    RfidScanIn:
+      type: object
+      required: [deviceId, warehouseId, sku, direction, quantity, scannedAt, sequence]
+      properties:
+        deviceId: { type: string }
+        warehouseId: { type: string }
+        sku: { type: string }
+        location: { type: string }
+        direction: { type: string, enum: [in, out] }
+        quantity: { type: integer, minimum: 1 }
+        scannedAt: { type: string, format: date-time }
+        sequence: { type: integer, minimum: 0 }
+    AcceptedResponse:
+      type: object
+      properties:
+        accepted: { type: boolean }
+        traceId: { type: string }
+        queuedInOutbox: { type: boolean }
+        topic: { type: string }
+    ErrorResponse:
+      type: object
+      properties:
+        detail: {}

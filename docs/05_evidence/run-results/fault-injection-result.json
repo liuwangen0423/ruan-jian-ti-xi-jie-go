@@ -1,0 +1,511 @@
+{
+  "runAt": "2026-06-08T15:08:01.961754Z",
+  "environment": {
+    "workingDirectory": "C:\\Users\\13536\\Desktop\\软件架构",
+    "composeProject": "iot-warehouse",
+    "services": [
+      "service-a",
+      "service-b",
+      "service-c",
+      "mqtt-broker",
+      "timescaledb"
+    ]
+  },
+  "baselineHealth": {
+    "serviceA": {
+      "service": "service-a-device-gateway",
+      "status": "ok",
+      "mqttConnected": true,
+      "outboxPending": 0,
+      "time": "2026-06-08T15:08:01.980801Z"
+    },
+    "serviceB": {
+      "service": "service-b-inventory-shadow",
+      "status": "ok",
+      "mqttConnected": true,
+      "time": "2026-06-08T15:08:01.996564Z"
+    },
+    "serviceC": {
+      "service": "service-c-alerts",
+      "status": "ok",
+      "mqttConnected": true,
+      "rules": {
+        "temperatureHigh": 35.0,
+        "humidityHigh": 80.0,
+        "weightLow": 5.0
+      },
+      "time": "2026-06-08T15:08:01.999350Z"
+    }
+  },
+  "brokerOutage": {
+    "deviceId": "shelf-sensor-broker-fault-1780931282",
+    "startSequence": 1780931282000,
+    "stopBroker": {
+      "command": "docker compose stop mqtt-broker",
+      "returncode": 0,
+      "durationSeconds": 0.62,
+      "stdout": "",
+      "stderr": "Container warehouse-mqtt-broker Stopping \n Container warehouse-mqtt-broker Stopped"
+    },
+    "brokerDownObserved": true,
+    "healthDuringOutageBeforeSend": {
+      "service": "service-a-device-gateway",
+      "status": "ok",
+      "mqttConnected": false,
+      "outboxPending": 0,
+      "time": "2026-06-08T15:08:02.642855Z"
+    },
+    "postResultsDuringOutage": [
+      {
+        "accepted": true,
+        "traceId": "2bacc6d1-0a82-430d-9800-bfec06676d4b",
+        "queuedInOutbox": true,
+        "topic": "events.telemetry.normalized.v1",
+        "httpStatus": 202
+      },
+      {
+        "accepted": true,
+        "traceId": "091c5d09-77a4-4a8b-a9d3-f9d241d4d8e7",
+        "queuedInOutbox": true,
+        "topic": "events.telemetry.normalized.v1",
+        "httpStatus": 202
+      },
+      {
+        "accepted": true,
+        "traceId": "e2760d0d-5da0-4228-803a-c20fb48adce8",
+        "queuedInOutbox": true,
+        "topic": "events.telemetry.normalized.v1",
+        "httpStatus": 202
+      }
+    ],
+    "healthDuringOutageAfterSend": {
+      "service": "service-a-device-gateway",
+      "status": "ok",
+      "mqttConnected": false,
+      "outboxPending": 3,
+      "time": "2026-06-08T15:08:02.735083Z"
+    },
+    "startBroker": {
+      "command": "docker compose start mqtt-broker",
+      "returncode": 0,
+      "durationSeconds": 0.87,
+      "stdout": "",
+      "stderr": "Container warehouse-mqtt-broker Starting \n Container warehouse-mqtt-broker Started"
+    },
+    "recovered": true,
+    "recoverySeconds": 9.11,
+    "healthAfterRecovery": {
+      "service": "service-a-device-gateway",
+      "status": "ok",
+      "mqttConnected": true,
+      "outboxPending": 0,
+      "time": "2026-06-08T15:08:12.710614Z"
+    },
+    "matchedAlertsReady": true,
+    "matchedAlertCount": 9,
+    "matchedAlerts": [
+      {
+        "alertId": "adb8d7b9-7287-47cd-be4b-bb55a9bee11c",
+        "traceId": "2bacc6d1-0a82-430d-9800-bfec06676d4b",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "temperature_high",
+        "severity": "critical",
+        "message": "货架温度超过安全阈值",
+        "sensedAt": "2026-06-08T15:08:02.643686Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.645673Z",
+        "alertedAt": "2026-06-08T15:08:11.811727Z",
+        "latencyMs": 9166.05,
+        "sensorToAlertLatencyMs": 9168.04,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "dd1d6e72-7030-488c-b28e-ca9c2a238f65",
+        "traceId": "2bacc6d1-0a82-430d-9800-bfec06676d4b",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "humidity_high",
+        "severity": "warning",
+        "message": "货架湿度超过阈值",
+        "sensedAt": "2026-06-08T15:08:02.643686Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.645673Z",
+        "alertedAt": "2026-06-08T15:08:11.811772Z",
+        "latencyMs": 9166.1,
+        "sensorToAlertLatencyMs": 9168.09,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "a8a22c7c-66f0-4b80-9cdb-67df9599fe0c",
+        "traceId": "2bacc6d1-0a82-430d-9800-bfec06676d4b",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "weight_low",
+        "severity": "warning",
+        "message": "货架重量低于补货阈值",
+        "sensedAt": "2026-06-08T15:08:02.643686Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.645673Z",
+        "alertedAt": "2026-06-08T15:08:11.811782Z",
+        "latencyMs": 9166.11,
+        "sensorToAlertLatencyMs": 9168.1,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "97e6d4a7-4b65-434d-a84f-8cf38b6bceab",
+        "traceId": "091c5d09-77a4-4a8b-a9d3-f9d241d4d8e7",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "temperature_high",
+        "severity": "critical",
+        "message": "货架温度超过安全阈值",
+        "sensedAt": "2026-06-08T15:08:02.659665Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.673592Z",
+        "alertedAt": "2026-06-08T15:08:19.857020Z",
+        "latencyMs": 17183.43,
+        "sensorToAlertLatencyMs": 17197.36,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "31df0c7d-4dd3-4451-b6d4-4a725f751f32",
+        "traceId": "091c5d09-77a4-4a8b-a9d3-f9d241d4d8e7",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "humidity_high",
+        "severity": "warning",
+        "message": "货架湿度超过阈值",
+        "sensedAt": "2026-06-08T15:08:02.659665Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.673592Z",
+        "alertedAt": "2026-06-08T15:08:19.857059Z",
+        "latencyMs": 17183.47,
+        "sensorToAlertLatencyMs": 17197.39,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "bb775788-71ac-47a7-864c-9f71599f21aa",
+        "traceId": "091c5d09-77a4-4a8b-a9d3-f9d241d4d8e7",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "weight_low",
+        "severity": "warning",
+        "message": "货架重量低于补货阈值",
+        "sensedAt": "2026-06-08T15:08:02.659665Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.673592Z",
+        "alertedAt": "2026-06-08T15:08:19.857067Z",
+        "latencyMs": 17183.48,
+        "sensorToAlertLatencyMs": 17197.4,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "d0975e9b-23ae-42e9-b07e-4d7f216a6f10",
+        "traceId": "e2760d0d-5da0-4228-803a-c20fb48adce8",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "temperature_high",
+        "severity": "critical",
+        "message": "货架温度超过安全阈值",
+        "sensedAt": "2026-06-08T15:08:02.685709Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.704571Z",
+        "alertedAt": "2026-06-08T15:08:27.912951Z",
+        "latencyMs": 25208.38,
+        "sensorToAlertLatencyMs": 25227.24,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "30eb4c8d-4556-4169-987e-81da23f14359",
+        "traceId": "e2760d0d-5da0-4228-803a-c20fb48adce8",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "humidity_high",
+        "severity": "warning",
+        "message": "货架湿度超过阈值",
+        "sensedAt": "2026-06-08T15:08:02.685709Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.704571Z",
+        "alertedAt": "2026-06-08T15:08:27.912988Z",
+        "latencyMs": 25208.42,
+        "sensorToAlertLatencyMs": 25227.28,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "876dde84-6e23-4718-abed-b6439dbea783",
+        "traceId": "e2760d0d-5da0-4228-803a-c20fb48adce8",
+        "deviceId": "shelf-sensor-broker-fault-1780931282",
+        "warehouseId": "wh-001",
+        "type": "weight_low",
+        "severity": "warning",
+        "message": "货架重量低于补货阈值",
+        "sensedAt": "2026-06-08T15:08:02.685709Z",
+        "platformReceivedAt": "2026-06-08T15:08:02.704571Z",
+        "alertedAt": "2026-06-08T15:08:27.912995Z",
+        "latencyMs": 25208.42,
+        "sensorToAlertLatencyMs": 25227.29,
+        "latencyBasis": "platformReceivedAt"
+      }
+    ],
+    "pass": true
+  },
+  "dbOutage": {
+    "deviceId": "shelf-sensor-db-fault-1780931307",
+    "sequence": 1780931307948,
+    "stopDb": {
+      "command": "docker compose stop timescaledb",
+      "returncode": 0,
+      "durationSeconds": 0.63,
+      "stdout": "",
+      "stderr": "Container warehouse-timescaledb Stopping \n Container warehouse-timescaledb Stopped"
+    },
+    "healthDuringDbOutageBeforeSend": {
+      "serviceA": {
+        "service": "service-a-device-gateway",
+        "status": "ok",
+        "mqttConnected": true,
+        "outboxPending": 0,
+        "time": "2026-06-08T15:08:31.603315Z"
+      },
+      "serviceC": {
+        "service": "service-c-alerts",
+        "status": "ok",
+        "mqttConnected": true,
+        "rules": {
+          "temperatureHigh": 35.0,
+          "humidityHigh": 80.0,
+          "weightLow": 5.0
+        },
+        "time": "2026-06-08T15:08:31.607085Z"
+      }
+    },
+    "postResultDuringDbOutage": {
+      "accepted": true,
+      "traceId": "87d1d4da-139b-40e2-b35d-ebeae1fe1d19",
+      "queuedInOutbox": false,
+      "topic": "events.telemetry.normalized.v1",
+      "httpStatus": 202
+    },
+    "matchedAlertsReadyDuringDbOutage": true,
+    "matchedAlertCountDuringDbOutage": 3,
+    "matchedAlertsDuringDbOutage": [
+      {
+        "alertId": "9315a62d-0e8f-4def-896f-d9ed906626c9",
+        "traceId": "87d1d4da-139b-40e2-b35d-ebeae1fe1d19",
+        "deviceId": "shelf-sensor-db-fault-1780931307",
+        "warehouseId": "wh-001",
+        "type": "temperature_high",
+        "severity": "critical",
+        "message": "货架温度超过安全阈值",
+        "sensedAt": "2026-06-08T15:08:31.609118Z",
+        "platformReceivedAt": "2026-06-08T15:08:31.633299Z",
+        "alertedAt": "2026-06-08T15:08:48.090615Z",
+        "latencyMs": 16457.32,
+        "sensorToAlertLatencyMs": 16481.5,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "e4549d83-898f-4d0c-a87a-6f698d64522e",
+        "traceId": "87d1d4da-139b-40e2-b35d-ebeae1fe1d19",
+        "deviceId": "shelf-sensor-db-fault-1780931307",
+        "warehouseId": "wh-001",
+        "type": "humidity_high",
+        "severity": "warning",
+        "message": "货架湿度超过阈值",
+        "sensedAt": "2026-06-08T15:08:31.609118Z",
+        "platformReceivedAt": "2026-06-08T15:08:31.633299Z",
+        "alertedAt": "2026-06-08T15:08:48.090648Z",
+        "latencyMs": 16457.35,
+        "sensorToAlertLatencyMs": 16481.53,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "dac84c05-c5b4-4df9-8247-0ab82b1f3df9",
+        "traceId": "87d1d4da-139b-40e2-b35d-ebeae1fe1d19",
+        "deviceId": "shelf-sensor-db-fault-1780931307",
+        "warehouseId": "wh-001",
+        "type": "weight_low",
+        "severity": "warning",
+        "message": "货架重量低于补货阈值",
+        "sensedAt": "2026-06-08T15:08:31.609118Z",
+        "platformReceivedAt": "2026-06-08T15:08:31.633299Z",
+        "alertedAt": "2026-06-08T15:08:48.090655Z",
+        "latencyMs": 16457.36,
+        "sensorToAlertLatencyMs": 16481.54,
+        "latencyBasis": "platformReceivedAt"
+      }
+    ],
+    "startDb": {
+      "command": "docker compose start timescaledb",
+      "returncode": 0,
+      "durationSeconds": 0.84,
+      "stdout": "",
+      "stderr": "Container warehouse-timescaledb Starting \n Container warehouse-timescaledb Started"
+    },
+    "recovered": true,
+    "healthAfterDbRecovery": {
+      "serviceA": {
+        "service": "service-a-device-gateway",
+        "status": "ok",
+        "mqttConnected": true,
+        "outboxPending": 0,
+        "time": "2026-06-08T15:08:49.685096Z"
+      },
+      "serviceC": {
+        "service": "service-c-alerts",
+        "status": "ok",
+        "mqttConnected": true,
+        "rules": {
+          "temperatureHigh": 35.0,
+          "humidityHigh": 80.0,
+          "weightLow": 5.0
+        },
+        "time": "2026-06-08T15:08:49.687266Z"
+      }
+    },
+    "pass": true
+  },
+  "postRecoveryProbe": {
+    "ready": true,
+    "attempts": [
+      {
+        "attempt": 1,
+        "deviceId": "shelf-sensor-post-recovery-probe-1780931329-1",
+        "sequence": 1780931329687,
+        "postResult": {
+          "accepted": true,
+          "traceId": "25c109c5-20ef-402a-8d2e-b9ab026b330d",
+          "queuedInOutbox": false,
+          "topic": "events.telemetry.normalized.v1",
+          "httpStatus": 202
+        },
+        "matchedAlertsReady": true,
+        "matchedAlertCount": 3,
+        "matchedAlerts": [
+          {
+            "alertId": "bfa569ae-b0a7-4096-9444-82a74cfec70f",
+            "traceId": "25c109c5-20ef-402a-8d2e-b9ab026b330d",
+            "deviceId": "shelf-sensor-post-recovery-probe-1780931329-1",
+            "warehouseId": "wh-001",
+            "type": "temperature_high",
+            "severity": "critical",
+            "message": "货架温度超过安全阈值",
+            "sensedAt": "2026-06-08T15:08:49.687584Z",
+            "platformReceivedAt": "2026-06-08T15:08:49.715135Z",
+            "alertedAt": "2026-06-08T15:08:56.142164Z",
+            "latencyMs": 6427.03,
+            "sensorToAlertLatencyMs": 6454.58,
+            "latencyBasis": "platformReceivedAt"
+          },
+          {
+            "alertId": "85559ca1-5b1b-45b4-b84a-dee179fb07a3",
+            "traceId": "25c109c5-20ef-402a-8d2e-b9ab026b330d",
+            "deviceId": "shelf-sensor-post-recovery-probe-1780931329-1",
+            "warehouseId": "wh-001",
+            "type": "humidity_high",
+            "severity": "warning",
+            "message": "货架湿度超过阈值",
+            "sensedAt": "2026-06-08T15:08:49.687584Z",
+            "platformReceivedAt": "2026-06-08T15:08:49.715135Z",
+            "alertedAt": "2026-06-08T15:08:56.142196Z",
+            "latencyMs": 6427.06,
+            "sensorToAlertLatencyMs": 6454.61,
+            "latencyBasis": "platformReceivedAt"
+          },
+          {
+            "alertId": "78fe56b8-a73d-4a35-b69e-f41df751fabb",
+            "traceId": "25c109c5-20ef-402a-8d2e-b9ab026b330d",
+            "deviceId": "shelf-sensor-post-recovery-probe-1780931329-1",
+            "warehouseId": "wh-001",
+            "type": "weight_low",
+            "severity": "warning",
+            "message": "货架重量低于补货阈值",
+            "sensedAt": "2026-06-08T15:08:49.687584Z",
+            "platformReceivedAt": "2026-06-08T15:08:49.715135Z",
+            "alertedAt": "2026-06-08T15:08:56.142204Z",
+            "latencyMs": 6427.07,
+            "sensorToAlertLatencyMs": 6454.62,
+            "latencyBasis": "platformReceivedAt"
+          }
+        ]
+      }
+    ]
+  },
+  "duplicateEvent": {
+    "deviceId": "shelf-sensor-dup-confirm-1780932044-1",
+    "sequence": 1780932044063,
+    "postResults": [
+      {
+        "accepted": true,
+        "traceId": "49280e08-d8f5-4142-ad6f-8911568624a7",
+        "queuedInOutbox": false,
+        "topic": "events.telemetry.normalized.v1",
+        "httpStatus": 202
+      },
+      {
+        "accepted": true,
+        "traceId": "e4ae105f-4a72-408a-a18d-92f71e786ba0",
+        "queuedInOutbox": false,
+        "topic": "events.telemetry.normalized.v1",
+        "httpStatus": 202
+      },
+      {
+        "accepted": true,
+        "traceId": "1cc3962e-f14a-40bf-b8ae-44c0f34069fc",
+        "queuedInOutbox": false,
+        "topic": "events.telemetry.normalized.v1",
+        "httpStatus": 202
+      }
+    ],
+    "matchedAlertsReady": true,
+    "matchedAlertCount": 3,
+    "matchedAlerts": [
+      {
+        "alertId": "21e50381-1313-4dd6-9cea-322ed9af7aff",
+        "traceId": "49280e08-d8f5-4142-ad6f-8911568624a7",
+        "deviceId": "shelf-sensor-dup-confirm-1780932044-1",
+        "warehouseId": "wh-001",
+        "type": "temperature_high",
+        "severity": "critical",
+        "message": "货架温度超过安全阈值",
+        "sensedAt": "2026-06-08T15:20:44.063892Z",
+        "platformReceivedAt": "2026-06-08T15:20:44.088815Z",
+        "alertedAt": "2026-06-08T15:20:44.090737Z",
+        "latencyMs": 1.92,
+        "sensorToAlertLatencyMs": 26.85,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "19f6ea21-81a9-4e2b-8c3b-b75331456e73",
+        "traceId": "49280e08-d8f5-4142-ad6f-8911568624a7",
+        "deviceId": "shelf-sensor-dup-confirm-1780932044-1",
+        "warehouseId": "wh-001",
+        "type": "humidity_high",
+        "severity": "warning",
+        "message": "货架湿度超过阈值",
+        "sensedAt": "2026-06-08T15:20:44.063892Z",
+        "platformReceivedAt": "2026-06-08T15:20:44.088815Z",
+        "alertedAt": "2026-06-08T15:20:44.090964Z",
+        "latencyMs": 2.15,
+        "sensorToAlertLatencyMs": 27.07,
+        "latencyBasis": "platformReceivedAt"
+      },
+      {
+        "alertId": "d6bb052d-65ad-40af-b3ad-bb51c6242863",
+        "traceId": "49280e08-d8f5-4142-ad6f-8911568624a7",
+        "deviceId": "shelf-sensor-dup-confirm-1780932044-1",
+        "warehouseId": "wh-001",
+        "type": "weight_low",
+        "severity": "warning",
+        "message": "货架重量低于补货阈值",
+        "sensedAt": "2026-06-08T15:20:44.063892Z",
+        "platformReceivedAt": "2026-06-08T15:20:44.088815Z",
+        "alertedAt": "2026-06-08T15:20:44.090976Z",
+        "latencyMs": 2.16,
+        "sensorToAlertLatencyMs": 27.08,
+        "latencyBasis": "platformReceivedAt"
+      }
+    ],
+    "pass": true,
+    "note": "Standalone confirmation after infrastructure recovery; three duplicate telemetry posts with the same deviceId+sequence produced exactly one set of three alert types."
+  },
+  "summary": {
+    "brokerOutagePass": true,
+    "dbOutagePass": true,
+    "duplicateEventPass": true,
+    "allPass": true
+  }
+}

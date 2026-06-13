@@ -1,0 +1,129 @@
+openapi: 3.0.3
+info:
+  title: Inventory Shadow Service API
+  version: 1.0.0
+  description: 库存与设备影子服务，负责库存投影、设备 reported/desired 状态和 OTA desired state。
+servers:
+  - url: http://localhost:8002
+paths:
+  /health:
+    get:
+      operationId: getInventoryShadowHealth
+      summary: 健康检查
+      x-requirements: [QAS-007]
+      responses:
+        '200':
+          description: 服务健康状态
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/HealthResponse'
+  /v1/inventory:
+    get:
+      operationId: listInventory
+      summary: 查询库存列表
+      x-requirements: [QAS-008]
+      responses:
+        '200':
+          description: 库存投影
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryListResponse'
+  /v1/inventory/{sku}:
+    get:
+      operationId: getInventoryBySku
+      summary: 按 SKU 查询库存
+      parameters:
+        - name: sku
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: SKU 库存
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/InventoryListResponse'
+  /v1/devices/{deviceId}/shadow:
+    get:
+      operationId: getDeviceShadow
+      summary: 查询设备影子
+      x-requirements: [QAS-007]
+      parameters:
+        - name: deviceId
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: 设备影子
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceShadow'
+  /v1/devices/{deviceId}/desired:
+    patch:
+      operationId: patchDeviceDesiredState
+      summary: 修改设备 desired state
+      x-requirements: [QAS-007]
+      parameters:
+        - name: deviceId
+          in: path
+          required: true
+          schema:
+            type: string
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DesiredStatePatch'
+      responses:
+        '200':
+          description: 更新后的设备影子
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/DeviceShadow'
+components:
+  schemas:
+    HealthResponse:
+      type: object
+      properties:
+        service: { type: string }
+        status: { type: string }
+        mqttConnected: { type: boolean }
+        time: { type: string, format: date-time }
+    InventoryListResponse:
+      type: object
+      properties:
+        items:
+          type: array
+          items:
+            $ref: '#/components/schemas/InventoryItem'
+    InventoryItem:
+      type: object
+      properties:
+        sku: { type: string }
+        warehouseId: { type: string }
+        location: { type: string }
+        quantity: { type: integer }
+        updatedAt: { type: string, format: date-time }
+    DesiredStatePatch:
+      type: object
+      properties:
+        firmwareVersion: { type: string }
+        reportIntervalSeconds: { type: integer, minimum: 1, maximum: 3600 }
+        thresholdProfile: { type: string }
+    DeviceShadow:
+      type: object
+      properties:
+        deviceId: { type: string }
+        reported: { type: object }
+        desired: { type: object }
+        version: { type: integer }
+        updatedAt: { type: string, format: date-time }

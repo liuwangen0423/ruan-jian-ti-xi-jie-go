@@ -1,0 +1,33 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "EVT-ALERT-TRIGGERED-V1",
+  "title": "Alert Triggered Event v1",
+  "type": "object",
+  "required": ["eventId", "eventType", "version", "traceId", "source", "occurredAt", "sequence", "payload"],
+  "properties": {
+    "eventId": { "type": "string" },
+    "eventType": { "const": "events.alert.triggered" },
+    "version": { "const": "1.0" },
+    "traceId": { "type": "string" },
+    "source": { "type": "string" },
+    "occurredAt": { "type": "string", "format": "date-time" },
+    "sequence": { "type": ["integer", "null"] },
+    "payload": {
+      "type": "object",
+      "required": ["alertId", "deviceId", "warehouseId", "type", "severity", "message", "sensedAt", "alertedAt", "latencyMs"],
+      "properties": {
+        "alertId": { "type": "string" },
+        "deviceId": { "type": "string" },
+        "warehouseId": { "type": "string" },
+        "type": { "type": "string", "enum": ["temperature_high", "humidity_high", "weight_low"] },
+        "severity": { "type": "string", "enum": ["warning", "critical"] },
+        "message": { "type": "string" },
+        "sensedAt": { "type": "string", "format": "date-time" },
+        "alertedAt": { "type": "string", "format": "date-time" },
+        "latencyMs": { "type": "number", "description": "SLO target is <= 5000 ms; measured value is not schema-capped so delayed events remain valid and observable." }
+      },
+      "additionalProperties": true
+    }
+  },
+  "additionalProperties": false
+}

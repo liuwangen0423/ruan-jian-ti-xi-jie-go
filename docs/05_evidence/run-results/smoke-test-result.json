@@ -1,0 +1,81 @@
+{
+  "summary": {
+    "healthPass": true,
+    "telemetryAccepted": true,
+    "alertsGenerated": true,
+    "alertLatencyPass": true,
+    "shadowDesiredUpdated": true,
+    "rfidAcceptedCount": 5,
+    "inventoryHasSku": true
+  },
+  "health": {
+    "serviceA": {
+      "service": "service-a-device-gateway",
+      "status": "ok",
+      "mqttConnected": true,
+      "outboxPending": 0,
+      "time": "2026-06-08T12:32:35.829549Z"
+    },
+    "serviceB": {
+      "service": "service-b-inventory-shadow",
+      "status": "ok",
+      "mqttConnected": true,
+      "time": "2026-06-08T12:32:35.832547Z"
+    },
+    "serviceC": {
+      "service": "service-c-alerts",
+      "status": "ok",
+      "mqttConnected": true,
+      "rules": {
+        "temperatureHigh": 35.0,
+        "humidityHigh": 80.0,
+        "weightLow": 5.0
+      },
+      "time": "2026-06-08T12:32:35.854339Z"
+    }
+  },
+  "telemetryResult": {
+    "accepted": true,
+    "traceId": "276cda0b-0aed-4181-b52a-ef3b6d577b45",
+    "queuedInOutbox": false,
+    "topic": "events.telemetry.normalized.v1"
+  },
+  "matchedAlerts": [
+    {
+      "type": "temperature_high",
+      "severity": "critical",
+      "latencyMs": 0.7,
+      "sensorToAlertLatencyMs": 2.46,
+      "latencyBasis": "platformReceivedAt"
+    },
+    {
+      "type": "humidity_high",
+      "severity": "warning",
+      "latencyMs": 0.76,
+      "sensorToAlertLatencyMs": 2.52,
+      "latencyBasis": "platformReceivedAt"
+    },
+    {
+      "type": "weight_low",
+      "severity": "warning",
+      "latencyMs": 0.77,
+      "sensorToAlertLatencyMs": 2.53,
+      "latencyBasis": "platformReceivedAt"
+    }
+  ],
+  "shadow": {
+    "deviceId": "shelf-sensor-001",
+    "desired": {
+      "firmwareVersion": "1.2.0",
+      "reportIntervalSeconds": 10
+    },
+    "version": 8
+  },
+  "rfidAcceptedCount": 5,
+  "inventory": {
+    "sku": "SKU-APPLE-001",
+    "warehouseId": "wh-001",
+    "location": "A-01-01",
+    "quantity": 15
+  }
+}
